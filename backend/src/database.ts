@@ -23,6 +23,8 @@ import { execSync } from 'child_process';
     connectionLimit: config.DATABASE.POOL_SIZE,
     supportBigNumbers: true,
     timezone: '+00:00',
+    // mysql2 >= 3.15 auto-parses MariaDB JSON columns; our repositories JSON.parse them themselves
+    jsonStrings: true,
   };
 
   private checkDBFlag() {
